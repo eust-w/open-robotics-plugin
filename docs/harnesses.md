@@ -73,6 +73,17 @@ replaced by plain text ending in "(skill `<name>` is not installed)", so the
 agent is not sent to a file that does not exist. Skills that mention another
 skill by name only, without a path, are not tracked.
 
+## Keeping installs current
+
+Each manifest records how it was installed (scope, the skills you named,
+description style). `orp.py update` reinstalls every install it can see from
+the current folder and the home directory with those options, after a
+`git pull` of this repository. A subset install stays a subset, but picks up
+skills its selection newly requires. Installs made before options were
+recorded are treated as full installs if they contained every skill of that
+time, and as the same subset otherwise. `orp.py status` shows the commit each
+install came from and warns about missing files.
+
 ## Official MuJoCo skills
 
 The eight `mujoco-*` skills from the MuJoCo repository are imported by
@@ -123,7 +134,8 @@ for it ([results](../evals/results/2026-11-30c/summary.md)).
   browser; see the check below. The viewer port listens on all network
   interfaces without a password (`mujoco` 4.0.1 hard-codes this), so it is
   visible to the local network while it runs.
-- **Windows** is not covered by CI.
+- **Windows** is covered by CI (Python 3.13) for the installer and its tests, not
+  for running the skills themselves; several skills assume POSIX shells.
 
 ## Verified and not verified
 

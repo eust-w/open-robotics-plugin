@@ -84,9 +84,16 @@ Do not start any robot, simulation or skill as part of installing.
 
 ## Update or remove later
 
+Run these from the project root, like the install.
+
 ```bash
-git -C "$ORP_HOME" pull --ff-only && python3 "$ORP_HOME/tools/orp.py" install --target TARGET --scope SCOPE
+git -C "$ORP_HOME" pull --ff-only && python3 "$ORP_HOME/tools/orp.py" update --dry-run
+git -C "$ORP_HOME" pull --ff-only && python3 "$ORP_HOME/tools/orp.py" update
 python3 "$ORP_HOME/tools/orp.py" uninstall --target TARGET --scope SCOPE
 ```
 
-Uninstall removes only the files this tool installed and its marked block.
+`update` finds every install visible from here (this project and the user's
+home), and reinstalls each one with the options it was installed with: the
+same skill subset, description style and scope. Add `--target` or `--scope`
+to limit it. Show the user the dry run first. Uninstall removes only the
+files this tool installed and its marked block.

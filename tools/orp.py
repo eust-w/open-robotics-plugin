@@ -8,6 +8,7 @@ Usage:
                    [--force] [--dry-run]
   orp.py uninstall --target TARGET [--scope user|project] [--dest DIR]
   orp.py status    [--target TARGET] [--dest DIR]
+  orp.py update    [--target TARGET] [--dest DIR] [--dry-run]
 
 Stdlib only. Every install writes a per-target manifest
 (.orp-manifest.<target>.json) so that uninstall removes exactly what was
@@ -447,7 +448,10 @@ def t_antigravity(plan, skills, scope, dest):
                 plan.write(root / "sidecars" / f.relative_to(SIDECARS_SRC), f.read_bytes())
     manifest = REPO / "upstream-plugin.json"
     if manifest.exists():
-        plan.write(root / "plugin.json", manifest.read_text(encoding="utf-8"))
+        plan.write(root / "plugin.json", manifest.read_bytes())
+        logo = json.loads(manifest.read_text(encoding="utf-8")).get("logo")
+        if logo and (REPO / logo).is_file():  # plugin.json points at it
+            plan.write(root / logo, (REPO / logo).read_bytes())
     return root
 
 
@@ -582,6 +586,7 @@ def load_manifests(root: Path) -> dict[str, dict]:
         out[target] = {
             "path": mf,
             "source": data.get("source", ""),
+            "options": data.get("options"),
             "files": {norm(root / f) for f in data.get("files", [])},
             "blocks": {norm(root / b) for b in data.get("blocks", [])},
         }
@@ -644,6 +649,7 @@ def resolve_scope(a) -> str | None:
 def cmd_install(a) -> int:
     all_skills = discover_skills()
     skills = all_skills
+    want = None
     if a.skills:
         want = [s.strip() for s in a.skills.split(",") if s.strip()]
         missing = [w for w in want if w not in all_skills]
@@ -724,7 +730,10 @@ def cmd_install(a) -> int:
             legacy[1]["path"].unlink()
             prune_empty_dirs({p.parent for p in legacy[1]["files"]}, legacy[0])
         root.mkdir(parents=True, exist_ok=True)
-        data = {"version": 2, "target": a.target, "source": source_commit(),
+        options = {"scope": "dest" if dest else scope, "skills": want if a.skills else None,
+                   "no_deps": bool(a.no_deps), "with_related": bool(a.with_related),
+                   "descriptions": a.descriptions}
+        data = {"version": 3, "target": a.target, "source": source_commit(), "options": options,
                 "files": sorted(rel_to_root(p, root) for p in plan.writes),
                 "blocks": sorted(rel_to_root(p, root) for p in plan.blocks)}
         manifest_path(root, a.target).write_text(json.dumps(data, indent=2), encoding="utf-8")
@@ -792,29 +801,72 @@ def cmd_status(a) -> int:
     """Report what is installed for the current project and user. Read-only."""
     dest = Path(a.dest).expanduser().resolve() if a.dest else None
     now, found = source_commit(), 0
-    for target in ([a.target] if a.target else list(TARGETS)):
-        for scope in (("dest",) if dest else TARGETS[target][2]):
-            root = norm(TARGETS[target][0](Plan(), {}, scope, dest))
-            m = load_manifests(root).get(target)
-            if m is None:
-                continue
-            found += 1
-            skills = sorted({p.parent.name for p in m["files"] if p.name == "SKILL.md"}
-                            | {p.name[len("orp-skill-"):-3] for p in m["files"]
-                               if p.name.startswith("orp-skill-")})
-            missing = sum(1 for p in m["files"] if not p.exists())
-            src = m["source"] or "unknown"
-            age = "" if not now or not m["source"] else (
-                " (current)" if m["source"] == now else f" (this checkout is {now}; reinstall to update)")
-            print(f"{target} [{scope}] {root}")
-            print(f"  {len(skills)} skills, {len(m['files'])} files, source {src}{age}")
-            if missing:
-                print(f"  WARNING: {missing} installed file(s) are missing; reinstall to repair")
-            if a.verbose:
-                print("  " + ", ".join(skills))
+    for target, scope, root, m in found_installs(a.target, dest):
+        found += 1
+        skills = sorted({p.parent.name for p in m["files"] if p.name == "SKILL.md"}
+                        | {p.name[len("orp-skill-"):-3] for p in m["files"]
+                           if p.name.startswith("orp-skill-")})
+        missing = sum(1 for p in m["files"] if not p.exists())
+        src = m["source"] or "unknown"
+        age = "" if not now or not m["source"] else (
+            " (current)" if m["source"] == now else f" (this checkout is {now}; run `orp.py update`)")
+        print(f"{target} [{scope}] {root}")
+        print(f"  {len(skills)} skills, {len(m['files'])} files, source {src}{age}")
+        if missing:
+            print(f"  WARNING: {missing} installed file(s) are missing; `orp.py update` repairs it")
+        if a.verbose:
+            print("  " + ", ".join(skills))
     if not found:
         print("Nothing installed here" + (f" for target {a.target}." if a.target else "."))
     return 0
+
+
+def found_installs(target: str | None, dest: Path | None, only_scope: str | None = None):
+    """(target, scope, root, manifest) for every install this tool can see from here."""
+    for t in ([target] if target else list(TARGETS)):
+        for scope in (("dest",) if dest else TARGETS[t][2]):
+            if only_scope and scope != only_scope:
+                continue
+            root = norm(TARGETS[t][0](Plan(), {}, scope, dest))
+            m = load_manifests(root).get(t)
+            if m is not None:
+                yield t, scope, root, m
+
+
+def recorded_options(m: dict) -> dict:
+    """Install options for an update. Manifests from before options were
+    recorded are read from what is installed: if every non-MuJoCo skill of
+    that time is present it was a full install, otherwise the same subset."""
+    if m.get("options"):
+        return m["options"]
+    names = {p.parent.name for p in m["files"] if p.name == "SKILL.md"} | \
+            {p.name[len("orp-skill-"):-3] for p in m["files"] if p.name.startswith("orp-skill-")}
+    available = set(discover_skills())
+    base = available - official_mujoco_skills()
+    full = base <= names
+    return {"skills": None if full else sorted(names & available), "no_deps": False,
+            "with_related": False, "descriptions": None}
+
+
+def cmd_update(a) -> int:
+    """Reinstall everything found here from this checkout, with the options it
+    was installed with, so new skills, fixes and files reach every install."""
+    dest = Path(a.dest).expanduser().resolve() if a.dest else None
+    worst, n = 0, 0
+    for target, scope, root, m in list(found_installs(a.target, dest, a.scope)):
+        opts = recorded_options(m)
+        n += 1
+        print(f"== {target} [{scope}] {root}")
+        ns = argparse.Namespace(
+            target=target, scope=None if scope == "dest" else scope,
+            dest=str(dest) if dest else None,
+            skills=",".join(opts["skills"]) if opts.get("skills") else None,
+            no_deps=opts.get("no_deps", False), with_related=opts.get("with_related", False),
+            descriptions=opts.get("descriptions"), force=False, dry_run=a.dry_run)
+        worst = max(worst, cmd_install(ns))
+    if not n:
+        print("Nothing installed here to update" + (f" for target {a.target}." if a.target else "."))
+    return worst
 
 
 def cmd_list(_a) -> int:
@@ -856,6 +908,12 @@ def main(argv=None) -> int:
                             help="overwrite existing files this tool did not install")
             sp.add_argument("--dry-run", action="store_true")
         sp.set_defaults(fn=fn)
+    sp = sub.add_parser("update", help="reinstall what is installed here, with its options")
+    sp.add_argument("--target", choices=sorted(TARGETS))
+    sp.add_argument("--scope", choices=["user", "project"], help="only this scope (default: both)")
+    sp.add_argument("--dest", help="update the install in this root")
+    sp.add_argument("--dry-run", action="store_true")
+    sp.set_defaults(fn=cmd_update)
     sp = sub.add_parser("status", help="show what is installed (read-only)")
     sp.add_argument("--target", choices=sorted(TARGETS))
     sp.add_argument("--dest", help="look in this install root")

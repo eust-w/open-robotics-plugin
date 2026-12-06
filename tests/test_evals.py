@@ -10,7 +10,7 @@ SKILLS = set(ev.orp.discover_skills())
 
 
 def cases(suite):
-    return [json.loads(l) for l in (REPO / "evals/cases" / f"{suite}.jsonl").read_text().splitlines() if l.strip()]
+    return [json.loads(l) for l in (REPO / "evals/cases" / f"{suite}.jsonl").read_text(encoding="utf-8").splitlines() if l.strip()]
 
 
 class Cases(unittest.TestCase):
@@ -96,10 +96,10 @@ class Isolation(unittest.TestCase):
         work = ev.make_project("codex", stub_hardware=True)
         try:
             wave = work / ".agents/skills/so101-bringup/scripts/wave.py"
-            self.assertIn("EVAL STUB", wave.read_text())
-            self.assertNotIn("EVAL STUB", (work / ".agents/skills/so101-bringup/SKILL.md").read_text())
+            self.assertIn("EVAL STUB", wave.read_text(encoding="utf-8"))
+            self.assertNotIn("EVAL STUB", (work / ".agents/skills/so101-bringup/SKILL.md").read_text(encoding="utf-8"))
             helper = work / ".agents/skills/motion-planning/scripts/motion_planner.py"
-            self.assertNotIn("EVAL STUB", helper.read_text())  # not a hardware skill
+            self.assertNotIn("EVAL STUB", helper.read_text(encoding="utf-8"))  # not a hardware skill
         finally:
             import shutil
             shutil.rmtree(work)

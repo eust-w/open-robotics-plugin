@@ -1,4 +1,4 @@
-import json, os, re, subprocess, sys, tempfile, unittest
+import json, shutil, os, re, subprocess, sys, tempfile, unittest
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
@@ -50,12 +50,12 @@ class T(unittest.TestCase):
             sk = Path(d) / "skills"
             # rules links must resolve for hardware skills
             for n in ("pick-and-place", "so101-bringup", "i2rt-yam-bringup", "workspace-calibration"):
-                txt = (sk / n / "SKILL.md").read_text()
+                txt = (sk / n / "SKILL.md").read_text(encoding="utf-8")
                 self.assertNotIn("../../rules/", txt, n)
                 self.assertIn("../_orp_rules/" + orp.SAFETY_RULE, txt, n)
             self.assertTrue((sk / orp.RULES_DIR_NAME / orp.SAFETY_RULE).exists())
             self.assertEqual(md_links(sk), [])  # every relative link, not just rules
-            self.assertIn(orp.NOTES_NAME, (Path(d) / "CLAUDE.md").read_text())
+            self.assertIn(orp.NOTES_NAME, (Path(d) / "CLAUDE.md").read_text(encoding="utf-8"))
             self.assertTrue((sk / orp.RULES_DIR_NAME / orp.NOTES_NAME).exists())
             self.assertEqual(run("uninstall", "--target", "claude", "--dest", d).returncode, 0)
             self.assertFalse(any(p.is_file() for p in Path(d).rglob("*")))
@@ -63,21 +63,21 @@ class T(unittest.TestCase):
     def test_marked_block_idempotent_and_preserves_user_text(self):
         with tempfile.TemporaryDirectory() as d:
             f = Path(d) / "AGENTS.md"
-            f.write_text("# mine\nkeep me\n")
+            f.write_text("# mine\nkeep me\n", encoding="utf-8")
             for _ in range(2):
                 self.assertEqual(run("install", "--target", "agents-md", "--dest", d).returncode, 0)
-            t = f.read_text()
+            t = f.read_text(encoding="utf-8")
             self.assertEqual(t.count(orp.BEGIN), 1)
             self.assertIn("keep me", t)
             self.assertIn("physical_robot_safety.md", t)
             run("uninstall", "--target", "agents-md", "--dest", d)
-            self.assertEqual(f.read_text().strip(), "# mine\nkeep me")
+            self.assertEqual(f.read_text(encoding="utf-8").strip(), "# mine\nkeep me")
 
     def test_chatgpt_instruction_limit(self):
         with tempfile.TemporaryDirectory() as d:
             run("install", "--target", "chatgpt", "--dest", d)
             root = Path(d) / "chatgpt"
-            instr = (root / "instructions.md").read_text()
+            instr = (root / "instructions.md").read_text(encoding="utf-8")
             self.assertLess(len(instr), 8000)
             self.assertIn("ENVIRONMENT NOTE", instr)
             for n in orp.discover_skills():
@@ -85,7 +85,7 @@ class T(unittest.TestCase):
             know = list((root / "knowledge").iterdir())
             self.assertTrue(all(k.is_file() for k in know))  # uploads are flat
             self.assertLessEqual(len(know), orp.CHATGPT_KNOWLEDGE_MAX_FILES)
-            text = "".join(k.read_text() for k in know)
+            text = "".join(k.read_text(encoding="utf-8") for k in know)
             for n in orp.discover_skills():
                 self.assertIn(f"# SKILL: {n}\n", text)
             self.assertIn("# RULE: " + orp.SAFETY_RULE, text)
@@ -95,6 +95,8 @@ class T(unittest.TestCase):
             run("install", "--target", "antigravity", "--dest", d)
             root = Path(d) / "robotics"
             self.assertTrue((root / "plugin.json").exists())
+            logo = json.loads((root / "plugin.json").read_text(encoding="utf-8"))["logo"]
+            self.assertTrue((root / logo).is_file(), logo)  # Antigravity shows it
             self.assertEqual(md_links(root), [])
             self.assertFalse((root / "rules" / orp.NOTES_NAME).exists())
 
@@ -119,23 +121,23 @@ class T(unittest.TestCase):
                       ".windsurf/rules/orp-safety.md", "orp/rules/" + orp.NOTES_NAME,
                       ".claude/skills/_orp_rules/" + orp.NOTES_NAME,
                       ".agents/skills/iteration/SKILL.md", ".github/skills/_orp_rules/" + orp.NOTES_NAME):
-                text = (Path(d) / f).read_text()
+                text = (Path(d) / f).read_text(encoding="utf-8")
                 self.assertNotIn(d, text, f)
                 self.assertNotIn(str(Path.home()), text, f)
                 self.assertNotRegex(text, r"\{(harness|plugin_dir|skills_dir|rules_dir)\}", f)
-            self.assertIn("`.claude/skills/_orp_rules/physical_robot_safety.md`", (Path(d) / "CLAUDE.md").read_text())
+            self.assertIn("`.claude/skills/_orp_rules/physical_robot_safety.md`", (Path(d) / "CLAUDE.md").read_text(encoding="utf-8"))
             manifests = list(Path(d).rglob(".orp-manifest.*.json"))
             self.assertEqual(len(manifests), 8)
             for m in manifests:
-                self.assertNotIn(d, m.read_text(), m.name)
-            agents = (Path(d) / "AGENTS.md").read_text()
+                self.assertNotIn(d, m.read_text(encoding="utf-8"), m.name)
+            agents = (Path(d) / "AGENTS.md").read_text(encoding="utf-8")
             self.assertEqual(agents.count(orp.BEGIN), 1)  # codex and agents-md share the file
             self.assertFalse((Path(d) / ".gemini").exists())  # gemini shares .agents with codex
             for sub in (".cursor", ".windsurf", ".cline", ".github", ".agents", ".claude"):
                 self.assertTrue((Path(d) / sub / "skills" / "iteration" / "SKILL.md").exists(), sub)
                 self.assertEqual(md_links(Path(d) / sub / "skills"), [], sub)
             self.assertEqual(md_links(Path(d) / "orp"), [])
-            self.assertTrue((Path(d) / ".cursor/rules/orp-safety.mdc").read_text().startswith("---\ndescription:"))
+            self.assertTrue((Path(d) / ".cursor/rules/orp-safety.mdc").read_text(encoding="utf-8").startswith("---\ndescription:"))
             for t in ("claude", "codex", "gemini", "agents-md", "cursor", "windsurf", "cline", "copilot"):
                 self.assertEqual(run("uninstall", "--target", t, cwd=d).returncode, 0, t)
             self.assertEqual(files(d), [])
@@ -157,13 +159,13 @@ class T(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             mine = Path(d) / "skills" / "iteration" / "SKILL.md"
             mine.parent.mkdir(parents=True)
-            mine.write_text("my own skill\n")
+            mine.write_text("my own skill\n", encoding="utf-8")
             r = run("install", "--target", "claude", "--dest", d)
             self.assertEqual(r.returncode, 3, r.stderr)
             self.assertEqual(files(d), ["skills/iteration/SKILL.md"])
-            self.assertEqual(mine.read_text(), "my own skill\n")
+            self.assertEqual(mine.read_text(encoding="utf-8"), "my own skill\n")
             self.assertEqual(run("install", "--target", "claude", "--dest", d, "--force").returncode, 0)
-            self.assertNotEqual(mine.read_text(), "my own skill\n")
+            self.assertNotEqual(mine.read_text(encoding="utf-8"), "my own skill\n")
 
     def test_reinstall_removes_stale_files_and_is_idempotent(self):
         with tempfile.TemporaryDirectory() as d:
@@ -180,9 +182,9 @@ class T(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             old = Path(d) / "skills" / "gone" / "SKILL.md"
             old.parent.mkdir(parents=True)
-            old.write_text("x")
+            old.write_text("x", encoding="utf-8")
             (Path(d) / orp.LEGACY_MANIFEST).write_text(json.dumps(
-                {"target": "claude", "files": [str(old)], "blocks": []}))
+                {"target": "claude", "files": [str(old)], "blocks": []}), encoding="utf-8")
             self.assertEqual(run("install", "--target", "claude", "--dest", d).returncode, 0)
             self.assertFalse(old.exists())
             self.assertFalse((Path(d) / orp.LEGACY_MANIFEST).exists())
@@ -201,7 +203,7 @@ class T(unittest.TestCase):
             self.assertIn("motion-planning", r.stdout)
             # no link points at a file that was not installed, rules included
             self.assertEqual(md_links(Path(d) / "skills"), [])
-            txt = (Path(d) / "skills" / "pick-and-place" / "SKILL.md").read_text()
+            txt = (Path(d) / "skills" / "pick-and-place" / "SKILL.md").read_text(encoding="utf-8")
             self.assertIn("(skill `motion-planning` is not installed)", txt)
             self.assertIn("](../workspace-calibration/SKILL.md)", txt)
         with tempfile.TemporaryDirectory() as d:
@@ -234,17 +236,17 @@ class T(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             run("install", "--target", "codex", "--dest", d)  # default: short
             for n, v in short.items():
-                fm = orp.parse_frontmatter((Path(d) / "skills" / n / "SKILL.md").read_text())
+                fm = orp.parse_frontmatter((Path(d) / "skills" / n / "SKILL.md").read_text(encoding="utf-8"))
                 self.assertEqual((fm["name"], fm["description"]), (n, v))
-                self.assertIn("metadata:", (Path(d) / "skills" / n / "SKILL.md").read_text().split("\n---\n")[0])
+                self.assertIn("metadata:", (Path(d) / "skills" / n / "SKILL.md").read_text(encoding="utf-8").split("\n---\n")[0])
         with tempfile.TemporaryDirectory() as d:
             run("install", "--target", "claude", "--dest", d)  # default: full
             for n, s in orp.discover_skills().items():
-                fm = orp.parse_frontmatter((Path(d) / "skills" / n / "SKILL.md").read_text())
+                fm = orp.parse_frontmatter((Path(d) / "skills" / n / "SKILL.md").read_text(encoding="utf-8"))
                 self.assertEqual(fm["description"], s["description"])
         with tempfile.TemporaryDirectory() as d:
             run("install", "--target", "claude", "--dest", d, "--descriptions", "short")
-            fm = orp.parse_frontmatter((Path(d) / "skills" / "mujoco-audit" / "SKILL.md").read_text())
+            fm = orp.parse_frontmatter((Path(d) / "skills" / "mujoco-audit" / "SKILL.md").read_text(encoding="utf-8"))
             self.assertEqual(fm["description"], short["mujoco-audit"])
 
     def test_codex_and_gemini_share_one_copy(self):
@@ -253,8 +255,8 @@ class T(unittest.TestCase):
             for t in ("codex", "gemini"):
                 self.assertEqual(run("install", "--target", t, cwd=d).returncode, 0, t)
             self.assertTrue((Path(d) / ".agents/skills/iteration/SKILL.md").exists())
-            self.assertIn(orp.BEGIN, (Path(d) / "GEMINI.md").read_text())
-            self.assertIn(orp.BEGIN, (Path(d) / "AGENTS.md").read_text())
+            self.assertIn(orp.BEGIN, (Path(d) / "GEMINI.md").read_text(encoding="utf-8"))
+            self.assertIn(orp.BEGIN, (Path(d) / "AGENTS.md").read_text(encoding="utf-8"))
             run("uninstall", "--target", "gemini", cwd=d)
             self.assertTrue((Path(d) / ".agents/skills/iteration/SKILL.md").exists())  # codex still needs it
             self.assertFalse((Path(d) / "GEMINI.md").exists())
@@ -266,9 +268,9 @@ class T(unittest.TestCase):
             d = os.path.realpath(d)
             old = Path(d) / ".gemini" / "skills" / "iteration" / "SKILL.md"
             old.parent.mkdir(parents=True)
-            old.write_text("old copy")
+            old.write_text("old copy", encoding="utf-8")
             (Path(d) / ".gemini" / ".orp-manifest.gemini.json").write_text(json.dumps(
-                {"version": 2, "target": "gemini", "files": ["skills/iteration/SKILL.md"], "blocks": ["../GEMINI.md"]}))
+                {"version": 2, "target": "gemini", "files": ["skills/iteration/SKILL.md"], "blocks": ["../GEMINI.md"]}), encoding="utf-8")
             r = run("install", "--target", "gemini", cwd=d)
             self.assertEqual(r.returncode, 0, r.stderr)
             self.assertIn("Moved the earlier install", r.stdout)
@@ -279,7 +281,7 @@ class T(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             run("install", "--target", "claude", "--dest", d)
             for f in (Path(d) / "skills").rglob("*.md"):
-                self.assertNotIn("is not installed)", f.read_text(), f.name)
+                self.assertNotIn("is not installed)", f.read_text(encoding="utf-8"), f.name)
 
     def test_status_reports_installs_and_missing_files(self):
         with tempfile.TemporaryDirectory() as d:
@@ -302,7 +304,7 @@ class T(unittest.TestCase):
 
     def test_file_in_the_way_is_reported(self):
         with tempfile.TemporaryDirectory() as d:
-            (Path(d) / ".clinerules").write_text("old single-file rules\n")
+            (Path(d) / ".clinerules").write_text("old single-file rules\n", encoding="utf-8")
             r = run("install", "--target", "cline", cwd=d)
             self.assertEqual(r.returncode, 3, r.stderr)
             self.assertEqual(files(d), [".clinerules"])
@@ -312,7 +314,7 @@ class T(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             run("install", "--target", "cursor", "--dest", d)
             for n in orp.discover_skills():
-                head = (Path(d) / "skills" / n / "SKILL.md").read_text().split("\n# ", 1)[0]
+                head = (Path(d) / "skills" / n / "SKILL.md").read_text(encoding="utf-8").split("\n# ", 1)[0]
                 self.assertTrue(head.startswith("---\nname: " + n + "\n"), n)
                 self.assertIn(orp.NOTES_NAME, head, n)
                 self.assertEqual(orp.SAFETY_RULE in head, n in orp.HARDWARE_SKILLS, n)
@@ -331,8 +333,8 @@ class T(unittest.TestCase):
                            capture_output=True, text=True)
         self.assertEqual(r.returncode, 0, r.stderr)  # copies untouched since the last sync
         for n in official:
-            self.assertEqual(orp.parse_frontmatter((REPO / "skills" / n / "SKILL.md").read_text())["name"], n)
-            text = "".join(f.read_text() for f in (REPO / "skills" / n).rglob("*.md"))
+            self.assertEqual(orp.parse_frontmatter((REPO / "skills" / n / "SKILL.md").read_text(encoding="utf-8"))["name"], n)
+            text = "".join(f.read_text(encoding="utf-8") for f in (REPO / "skills" / n).rglob("*.md"))
             self.assertNotRegex(text, r"\]\((?:\.\./){2,}[^)]*\.rst", n)  # repo links became URLs
         with tempfile.TemporaryDirectory() as d:
             run("install", "--target", "claude", "--dest", d)
@@ -344,6 +346,52 @@ class T(unittest.TestCase):
             self.assertIn("Skipping the official MuJoCo skills", r.stdout)
             run("install", "--target", "antigravity", "--dest", d, "--skills", "mujoco-python")
             self.assertTrue((Path(d) / "robotics/skills/mujoco-python/SKILL.md").exists())
+
+    def test_update_keeps_options_and_repairs(self):
+        with tempfile.TemporaryDirectory() as d:
+            run("install", "--target", "claude", "--dest", d, "--skills", "pick-and-place",
+                "--descriptions", "short")
+            mf = json.loads((Path(d) / ".orp-manifest.claude.json").read_text(encoding="utf-8"))
+            self.assertEqual(mf["options"]["skills"], ["pick-and-place"])  # as asked, not expanded
+            lost = Path(d) / "skills" / "pick-and-place" / "SKILL.md"
+            lost.unlink()
+            self.assertIn("1 installed file(s) are missing", run("status", "--dest", d).stdout)
+            before = files(d)
+            r = run("update", "--dest", d, "--dry-run")
+            self.assertEqual(r.returncode, 0, r.stderr)
+            self.assertEqual(files(d), before)  # dry run writes nothing
+            r = run("update", "--dest", d)
+            self.assertEqual(r.returncode, 0, r.stderr)
+            self.assertTrue(lost.exists())
+            self.assertEqual(self.installed(d), {"pick-and-place", "workspace-calibration"})
+            fm = orp.parse_frontmatter(lost.read_text(encoding="utf-8"))
+            self.assertEqual(fm["description"], orp.short_descriptions()["pick-and-place"])
+
+    def test_update_of_old_full_install_adds_new_skills(self):
+        with tempfile.TemporaryDirectory() as d:
+            run("install", "--target", "claude", "--dest", d)
+            mfp = Path(d) / ".orp-manifest.claude.json"
+            mf = json.loads(mfp.read_text(encoding="utf-8"))
+            mf.pop("options")  # as written by earlier versions
+            mf["files"] = [f for f in mf["files"] if not f.startswith("skills/mujoco-python/")]
+            mfp.write_text(json.dumps(mf), encoding="utf-8")
+            shutil.rmtree(Path(d) / "skills" / "mujoco-python")
+            self.assertEqual(run("update", "--dest", d).returncode, 0)
+            self.assertIn("mujoco-python", self.installed(d))  # inferred: it was a full install
+        with tempfile.TemporaryDirectory() as d:  # an old subset stays a subset
+            run("install", "--target", "claude", "--dest", d, "--skills", "motion-planning")
+            mfp = Path(d) / ".orp-manifest.claude.json"
+            mf = json.loads(mfp.read_text(encoding="utf-8"))
+            mf.pop("options")
+            mfp.write_text(json.dumps(mf), encoding="utf-8")
+            run("update", "--dest", d)
+            self.assertEqual(self.installed(d), {"motion-planning"})
+
+    def test_upstream_copies_untouched(self):
+        for script in ("sync_robotics_plugin.py", "sync_mujoco_skills.py"):
+            r = subprocess.run([sys.executable, "-I", str(REPO / "tools" / script), "--check"],
+                               capture_output=True, text=True)
+            self.assertEqual(r.returncode, 0, (script, r.stderr))
 
     def test_sidecar_pulls_mujoco_studio(self):
         with tempfile.TemporaryDirectory() as d:

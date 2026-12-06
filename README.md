@@ -92,11 +92,13 @@ python3 tools/orp.py list                                            # targets a
 python3 tools/orp.py install --target claude --scope user --dry-run  # preview, writes nothing
 python3 tools/orp.py install --target claude --scope user            # do it
 python3 tools/orp.py status                                          # what is installed where
+git pull && python3 tools/orp.py update                              # bring every install up to date
 ```
 
 Swap `claude` for any target below. For a project install, run the command from that project's
-folder and drop `--scope user`. Python 3.9+, standard library only. Undo with the same flags
-and `uninstall`.
+folder and drop `--scope user`. Python 3.9+, standard library only; CI runs the installer tests on Linux, macOS and
+Windows. `update` reinstalls each install it finds with the options it was made with. Undo with
+the same flags and `uninstall`.
 
 Options: `--scope user|project` (default `project`), `--dest DIR`, `--force`, `--dry-run`, and
 `--skills a,b,c` to install a subset. A subset also gets the skills whose scripts it uses.
@@ -282,18 +284,23 @@ hardware" instruction. Start with `--dry-run` scripts and simulation before touc
 - [x] Eval suite for skill selection and real-robot safety, first run on Codex
 - [ ] Eval runs on Claude Code, Gemini CLI and opencode
 - [ ] Confirm Cursor, Windsurf, Cline and Copilot in the real products
-- [ ] A one-command upstream sync that keeps `skills/` byte-identical
+- [x] One-command upstream sync that keeps `skills/` byte-identical, checked in CI
 - [ ] Real-robot demo footage (needs hardware; contributions welcome)
 
 ## Contributing
 
 Issues and PRs are welcome here, especially **verified install paths for a harness you use**
 ([docs/harnesses.md](docs/harnesses.md) explains how to add one). Skill content under `skills/`,
-`rules/` and `sidecars/` mirrors upstream and changes by re-syncing from it.
+`rules/` and `sidecars/` mirrors upstream and changes by re-syncing from it, never by hand:
 
 ```bash
-python3 -I tests/test_orp.py
+python3 tools/sync_robotics_plugin.py   # google-deepmind/robotics-antigravity-plugin
+python3 tools/sync_mujoco_skills.py     # official MuJoCo skills
+python3 -I tests/test_orp.py            # includes --check of both
 ```
+
+Each script records the upstream commit and a hash of every file (`upstream-robotics.json`,
+`upstream-mujoco.json`); `--check` proves offline that nothing was edited since.
 
 If this saves you time, a ⭐ helps other people find it.
 

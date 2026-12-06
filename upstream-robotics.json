@@ -1,0 +1,402 @@
+{
+  "repository": "https://github.com/google-deepmind/robotics-antigravity-plugin",
+  "path": "plugins/robotics/",
+  "commit": "0f640d8622c5d6335f068927d68a25958d0dda9a",
+  "version": "0.1.13",
+  "not_copied": {
+    "README.md": "upstream's own README; this repository has its own",
+    "assets/cookie_factory_real.gif": "large demo media",
+    "assets/cookie_factory_sim.gif": "large demo media",
+    "assets/infographic.png": "large demo media"
+  },
+  "files": {
+    "assets/logo.svg": {
+      "upstream": "assets/logo.svg",
+      "blob": "a8617ff3d47059d6e5e34f0ba627a2178250378c"
+    },
+    "rules/mujoco_asset_standards.md": {
+      "upstream": "rules/mujoco_asset_standards.md",
+      "blob": "8e9b0b750c3eb61485397c57dc97157db9ddcee4"
+    },
+    "rules/mujoco_studio_workflow.md": {
+      "upstream": "rules/mujoco_studio_workflow.md",
+      "blob": "c35e76f0bfc38cae2b61a879ac76eb835a75faeb"
+    },
+    "rules/physical_robot_safety.md": {
+      "upstream": "rules/physical_robot_safety.md",
+      "blob": "05b7ef5809e32ef7c9c0d9f041ea2b19efe93753"
+    },
+    "sidecars/mujoco_studio/main.mjs": {
+      "upstream": "sidecars/mujoco_studio/main.mjs",
+      "blob": "bad4cc8ab24e0748395571468b12da240c7dedce"
+    },
+    "sidecars/mujoco_studio/package.json": {
+      "upstream": "sidecars/mujoco_studio/package.json",
+      "blob": "97d3d8452edfc1a18d19241554099202cadea633"
+    },
+    "sidecars/mujoco_studio/sidecar.json": {
+      "upstream": "sidecars/mujoco_studio/sidecar.json",
+      "blob": "1d8c2e06197768ad2410d43b5700df9c53719fc0"
+    },
+    "sidecars/mujoco_studio/standby.html": {
+      "upstream": "sidecars/mujoco_studio/standby.html",
+      "blob": "c2129f4b37d32908c5385964e093e9cabeab24a8"
+    },
+    "skills/blender-creation/SKILL.md": {
+      "upstream": "skills/blender-creation/SKILL.md",
+      "blob": "ff13d5d637af28f0f4bc055b659a2a7dc2f1ed52"
+    },
+    "skills/blender-creation/scripts/asset_build_utils.py": {
+      "upstream": "skills/blender-creation/scripts/asset_build_utils.py",
+      "blob": "c1fcff3c82e9d040488014f0fa62460880f92bbc"
+    },
+    "skills/blender-creation/scripts/blender_mesh_utils.py": {
+      "upstream": "skills/blender-creation/scripts/blender_mesh_utils.py",
+      "blob": "660902148eaef71e44159139f11d0c9ff3424263"
+    },
+    "skills/fr3-duo-control/SKILL.md": {
+      "upstream": "skills/fr3-duo-control/SKILL.md",
+      "blob": "25016fb2a5767d236afef90ebde21c4c1ba31893"
+    },
+    "skills/fr3-duo-control/assets/cuff_touch_explainer.gif": {
+      "upstream": "skills/fr3-duo-control/assets/cuff_touch_explainer.gif",
+      "blob": "45c4f0c16a5191d08b65eff66772c972106b27a2"
+    },
+    "skills/fr3-duo-control/assets/fr3_duo_dimensions_reference.png": {
+      "upstream": "skills/fr3-duo-control/assets/fr3_duo_dimensions_reference.png",
+      "blob": "12c6110d814314ded65059618b843149cb8d7932"
+    },
+    "skills/fr3-duo-control/references/bringup_checklist.md": {
+      "upstream": "skills/fr3-duo-control/references/bringup_checklist.md",
+      "blob": "a9651b39357cb3795af49ab0e4110325588cc240"
+    },
+    "skills/fr3-duo-control/references/hardware_limits.md": {
+      "upstream": "skills/fr3-duo-control/references/hardware_limits.md",
+      "blob": "18a398868435a47db5343d8776bf998883ab5e51"
+    },
+    "skills/fr3-duo-control/references/mujoco_sim.md": {
+      "upstream": "skills/fr3-duo-control/references/mujoco_sim.md",
+      "blob": "54814ebacf724b939b7ea7310cf2b877ab5d6707"
+    },
+    "skills/fr3-duo-control/references/multi_phase_task_execution.md": {
+      "upstream": "skills/fr3-duo-control/references/multi_phase_task_execution.md",
+      "blob": "73f45ed950612c0a3e86be0f6c369b6b05c3a585"
+    },
+    "skills/fr3-duo-control/references/safety_rules.md": {
+      "upstream": "skills/fr3-duo-control/references/safety_rules.md",
+      "blob": "64bdfcc3205c5727b061aaab6a0c8a984b8f5adf"
+    },
+    "skills/fr3-duo-control/references/scene_understanding.md": {
+      "upstream": "skills/fr3-duo-control/references/scene_understanding.md",
+      "blob": "4753af8c84fb930ab51c536a2d6a089b8ccf8f7c"
+    },
+    "skills/fr3-duo-control/scripts/bringup.py": {
+      "upstream": "skills/fr3-duo-control/scripts/bringup.py",
+      "blob": "5f9916a896fa0b985390724e9a5b03f9e4ca3a89"
+    },
+    "skills/fr3-duo-control/scripts/check_cameras.py": {
+      "upstream": "skills/fr3-duo-control/scripts/check_cameras.py",
+      "blob": "b23ee0fe2d16a7a2d69700eed046115c71a97fb4"
+    },
+    "skills/fr3-duo-control/scripts/check_robot.py": {
+      "upstream": "skills/fr3-duo-control/scripts/check_robot.py",
+      "blob": "3d7d97c8caaebdbb6d3b1d58fa4919bf20e8f9f1"
+    },
+    "skills/fr3-duo-control/scripts/discover_hardware.py": {
+      "upstream": "skills/fr3-duo-control/scripts/discover_hardware.py",
+      "blob": "7d6bd406447d9b4828feaf853045cf00ff5806a3"
+    },
+    "skills/fr3-duo-control/scripts/fr3_arm_controller.py": {
+      "upstream": "skills/fr3-duo-control/scripts/fr3_arm_controller.py",
+      "blob": "59f40c5b3eeb0759177ba5099ca0e7ecec057f75"
+    },
+    "skills/fr3-duo-control/scripts/fr3_camera_controller.py": {
+      "upstream": "skills/fr3-duo-control/scripts/fr3_camera_controller.py",
+      "blob": "703ce03d2c730fa9d0728f4a0b6d52a7826495e5"
+    },
+    "skills/fr3-duo-control/scripts/fr3_config.py": {
+      "upstream": "skills/fr3-duo-control/scripts/fr3_config.py",
+      "blob": "1bf06681011d8a786c02cd6d4e0e2f3bbe3d6863"
+    },
+    "skills/fr3-duo-control/scripts/fr3_duo_robot.py": {
+      "upstream": "skills/fr3-duo-control/scripts/fr3_duo_robot.py",
+      "blob": "8fa0dacee7c74a1c734027b3a9373fb2f1d4a2a0"
+    },
+    "skills/fr3-duo-control/scripts/fr3_kinematics.py": {
+      "upstream": "skills/fr3-duo-control/scripts/fr3_kinematics.py",
+      "blob": "f0aae46b7b194e1345f2d74c0bb2a21723533d2f"
+    },
+    "skills/fr3-duo-control/scripts/fr3_mjcf.py": {
+      "upstream": "skills/fr3-duo-control/scripts/fr3_mjcf.py",
+      "blob": "08d055d6695447b7f0cf128042c4803e536fedea"
+    },
+    "skills/fr3-duo-control/scripts/fr3_recording.py": {
+      "upstream": "skills/fr3-duo-control/scripts/fr3_recording.py",
+      "blob": "e96d0c60324bb1b1accfcd6f54faa82c14482032"
+    },
+    "skills/fr3-duo-control/scripts/fr3_safety.py": {
+      "upstream": "skills/fr3-duo-control/scripts/fr3_safety.py",
+      "blob": "20d844fc8cefbab16d55c383257bae8ac333083f"
+    },
+    "skills/fr3-duo-control/scripts/fr3_session.py": {
+      "upstream": "skills/fr3-duo-control/scripts/fr3_session.py",
+      "blob": "18b018cdaded978b2875afd52e159e1b77d5c484"
+    },
+    "skills/fr3-duo-control/scripts/fr3_vqa.py": {
+      "upstream": "skills/fr3-duo-control/scripts/fr3_vqa.py",
+      "blob": "61f684dafa0ec677d34924bdbc9d0dd5bb3b3e50"
+    },
+    "skills/fr3-duo-control/scripts/robotiq_gripper_controller.py": {
+      "upstream": "skills/fr3-duo-control/scripts/robotiq_gripper_controller.py",
+      "blob": "f7a2d82480ac7ca16630d35ff3aebedcea850b3f"
+    },
+    "skills/i2rt-yam-bringup/SKILL.md": {
+      "upstream": "skills/i2rt-yam-bringup/SKILL.md",
+      "blob": "ecd16e79366808b1c50d689d9cd3aefe5e086b5d"
+    },
+    "skills/i2rt-yam-bringup/references/tasks/wave.md": {
+      "upstream": "skills/i2rt-yam-bringup/references/tasks/wave.md",
+      "blob": "361530506b6206fc127774be883f14f36a1561a4"
+    },
+    "skills/i2rt-yam-bringup/scripts/macos_can.py": {
+      "upstream": "skills/i2rt-yam-bringup/scripts/macos_can.py",
+      "blob": "7d88e68dbe568d208b7a01eee9d7330aaa43c2fa"
+    },
+    "skills/i2rt-yam-bringup/scripts/wave.py": {
+      "upstream": "skills/i2rt-yam-bringup/scripts/wave.py",
+      "blob": "55670a5560f415fcbddea7e0f1fef6022bbbc31f"
+    },
+    "skills/i2rt-yam-ik/SKILL.md": {
+      "upstream": "skills/i2rt-yam-ik/SKILL.md",
+      "blob": "bca651bc3fbf00e8253118c2c3ca71a1a3c607be"
+    },
+    "skills/i2rt-yam-ik/scripts/yam_ik.py": {
+      "upstream": "skills/i2rt-yam-ik/scripts/yam_ik.py",
+      "blob": "5a553f0e80b91b61d90bc5881558359fd2488327"
+    },
+    "skills/iteration/SKILL.md": {
+      "upstream": "skills/iteration/SKILL.md",
+      "blob": "ab8fa0c017f31d97b0e8b5d12bf4446facd7d690"
+    },
+    "skills/motion-planning/SKILL.md": {
+      "upstream": "skills/motion-planning/SKILL.md",
+      "blob": "ddaea12a8d1bb0fb29b6e78abc56115a46742a15"
+    },
+    "skills/motion-planning/scripts/motion_planner.py": {
+      "upstream": "skills/motion-planning/scripts/motion_planner.py",
+      "blob": "5026dbbe6b3b44f48375fe90161de0959654a2a8"
+    },
+    "skills/mujoco-audit/SKILL.md": {
+      "upstream": "skills/mujoco-audit/SKILL.md",
+      "blob": "aa0ccf134b89160712b539ed8e08b6f972623ebe"
+    },
+    "skills/mujoco-audit/scripts/audit_scenarios.py": {
+      "upstream": "skills/mujoco-audit/scripts/audit_scenarios.py",
+      "blob": "09bf89128859d780e4d78e661b8d0ac61fb9044f"
+    },
+    "skills/mujoco-playground-rl/SKILL.md": {
+      "upstream": "skills/mujoco-playground-rl/SKILL.md",
+      "blob": "b42cc28085fd6c9e6245d1d26b93ef6a51b1394b"
+    },
+    "skills/mujoco-playground-rl/scripts/rl_task_check.py": {
+      "upstream": "skills/mujoco-playground-rl/scripts/rl_task_check.py",
+      "blob": "9cc3e35f3580b53e509c74a290c1c1772536369e"
+    },
+    "skills/mujoco-playground/SKILL.md": {
+      "upstream": "skills/mujoco-playground/SKILL.md",
+      "blob": "55ae8992b6378c7c47cef53a1ddd185d82aaaac8"
+    },
+    "skills/mujoco-playground/scripts/playground_sim2real.py": {
+      "upstream": "skills/mujoco-playground/scripts/playground_sim2real.py",
+      "blob": "d483eec455da8d366fdc82d6db7d926833ac05ff"
+    },
+    "skills/mujoco-showcase-shot/SKILL.md": {
+      "upstream": "skills/mujoco-showcase-shot/SKILL.md",
+      "blob": "03ec7c5da9e4188d45b128c78f74952f9b757380"
+    },
+    "skills/mujoco-showcase-shot/scripts/render_showcase_shot.py": {
+      "upstream": "skills/mujoco-showcase-shot/scripts/render_showcase_shot.py",
+      "blob": "e7d51abaa775d15b9276c1f6426d54a2b1f80e03"
+    },
+    "skills/mujoco-studio-sidecar/SKILL.md": {
+      "upstream": "skills/mujoco-studio-sidecar/SKILL.md",
+      "blob": "13bf3df51dc71ae3f065b7f0c58d0b268709076f"
+    },
+    "skills/mujoco-studio-sidecar/scripts/studiod.py": {
+      "upstream": "skills/mujoco-studio-sidecar/scripts/studiod.py",
+      "blob": "6cb498186749156c37eaf9f3fcd327a64ed6ce7f"
+    },
+    "skills/mujoco-studio-sidecar/scripts/studiod/__init__.py": {
+      "upstream": "skills/mujoco-studio-sidecar/scripts/studiod/__init__.py",
+      "blob": "9e64393226947ccc7638291629039a42ec792210"
+    },
+    "skills/mujoco-studio-sidecar/scripts/studiod/control.py": {
+      "upstream": "skills/mujoco-studio-sidecar/scripts/studiod/control.py",
+      "blob": "66bd11114a90b2e03a87b7c8ab5afd1881f82b78"
+    },
+    "skills/mujoco-studio-sidecar/scripts/studiod/discovery.py": {
+      "upstream": "skills/mujoco-studio-sidecar/scripts/studiod/discovery.py",
+      "blob": "deaf6c4092269ad717604bc8270c1da36ddb46b9"
+    },
+    "skills/mujoco-studio-sidecar/scripts/studiod/options.py": {
+      "upstream": "skills/mujoco-studio-sidecar/scripts/studiod/options.py",
+      "blob": "0fc3f1d427efeb48b65af5d617db2ec7967f4813"
+    },
+    "skills/mujoco-studio-sidecar/scripts/studiod/plugins.py": {
+      "upstream": "skills/mujoco-studio-sidecar/scripts/studiod/plugins.py",
+      "blob": "2986bc690aac28b40fa08a473702a2182d8a2e18"
+    },
+    "skills/mujoco-studio-sidecar/scripts/studiod/scaffold.py": {
+      "upstream": "skills/mujoco-studio-sidecar/scripts/studiod/scaffold.py",
+      "blob": "80c80a50a2a76fef496840f5ed1716e1d8ba5111"
+    },
+    "skills/mujoco-studio-sidecar/scripts/studiod/sim_state.py": {
+      "upstream": "skills/mujoco-studio-sidecar/scripts/studiod/sim_state.py",
+      "blob": "8f96c5dba3a62de645ecea9a120dbf925793bfd9"
+    },
+    "skills/mujoco-studio-sidecar/scripts/studiod/state.py": {
+      "upstream": "skills/mujoco-studio-sidecar/scripts/studiod/state.py",
+      "blob": "dfcb405b45ce4b242180ee76ec0e1397bbc7576f"
+    },
+    "skills/mujoco-studio-sidecar/scripts/studiod/templates/messages.py": {
+      "upstream": "skills/mujoco-studio-sidecar/scripts/studiod/templates/messages.py",
+      "blob": "16283e99be82c864e2301088841883f248e43701"
+    },
+    "skills/mujoco-studio-sidecar/scripts/studiod/templates/sim_plugin.py": {
+      "upstream": "skills/mujoco-studio-sidecar/scripts/studiod/templates/sim_plugin.py",
+      "blob": "cf24bf055230ecfca0ac350e9047840b50b4dcad"
+    },
+    "skills/mujoco-studio-sidecar/scripts/studiod/templates/viewer_plugin.py": {
+      "upstream": "skills/mujoco-studio-sidecar/scripts/studiod/templates/viewer_plugin.py",
+      "blob": "1537e4b644eae122d5cd1d9e698afd6fcbba1dce"
+    },
+    "skills/pick-and-place/SKILL.md": {
+      "upstream": "skills/pick-and-place/SKILL.md",
+      "blob": "5b173f34b941ddb5fad5f2355ce953084a80f157"
+    },
+    "skills/pick-and-place/references/grasp_modes.md": {
+      "upstream": "skills/pick-and-place/references/grasp_modes.md",
+      "blob": "7354c9cb6d9cc774393f9a692a799b0f38f5e00d"
+    },
+    "skills/pick-and-place/scripts/grasp_helpers.py": {
+      "upstream": "skills/pick-and-place/scripts/grasp_helpers.py",
+      "blob": "e39af6a2e4030ff706eef6e1208393ea40f12f4a"
+    },
+    "skills/rgb-object-localization/SKILL.md": {
+      "upstream": "skills/rgb-object-localization/SKILL.md",
+      "blob": "8740657a6bf8b804ce31ed395072a898c6a8b449"
+    },
+    "skills/rgb-object-localization/scripts/rgb_localization.py": {
+      "upstream": "skills/rgb-object-localization/scripts/rgb_localization.py",
+      "blob": "1e518e6d9ad1fcb27e346a256c88fa6cf47f853e"
+    },
+    "skills/share-example/SKILL.md": {
+      "upstream": "skills/share-example/SKILL.md",
+      "blob": "2c18a7b425f78477887574d0e4abb87de9f067f2"
+    },
+    "skills/sim2real-gauntlet/README.md": {
+      "upstream": "skills/sim2real-gauntlet/README.md",
+      "blob": "238ce73765913782ef09e1fa4ecc0bf6cec9a846"
+    },
+    "skills/sim2real-gauntlet/SKILL.md": {
+      "upstream": "skills/sim2real-gauntlet/SKILL.md",
+      "blob": "a387c7068ea5b7daea76469b7b832af2bc3f54ca"
+    },
+    "skills/sim2real-gauntlet/examples/color_blob_ik_controller.py": {
+      "upstream": "skills/sim2real-gauntlet/examples/color_blob_ik_controller.py",
+      "blob": "9fbd044b90b7af2a56f923c551ae4bf43e0ca258"
+    },
+    "skills/sim2real-gauntlet/examples/playground_tasks.py": {
+      "upstream": "skills/sim2real-gauntlet/examples/playground_tasks.py",
+      "blob": "595983938ebbe75aae969780c70a4e4335873257"
+    },
+    "skills/sim2real-gauntlet/examples/rgbd_ik_perception.py": {
+      "upstream": "skills/sim2real-gauntlet/examples/rgbd_ik_perception.py",
+      "blob": "093e849fc577d3a5393c1622b66a7376d0ea8a4f"
+    },
+    "skills/sim2real-gauntlet/pyproject.toml": {
+      "upstream": "skills/sim2real-gauntlet/pyproject.toml",
+      "blob": "b01717f7c95914472ad0d580cf1cac639e1d3a4b"
+    },
+    "skills/sim2real-gauntlet/src/robosim_gauntlet/__init__.py": {
+      "upstream": "skills/sim2real-gauntlet/src/robosim_gauntlet/__init__.py",
+      "blob": "8eee17fdebb4fa9e56ce9727ce85e30c08e9d980"
+    },
+    "skills/sim2real-gauntlet/src/robosim_gauntlet/cli.py": {
+      "upstream": "skills/sim2real-gauntlet/src/robosim_gauntlet/cli.py",
+      "blob": "5dc5eab0eafefb3455c09d4064252b790a2f8940"
+    },
+    "skills/sim2real-gauntlet/src/robosim_gauntlet/episode.py": {
+      "upstream": "skills/sim2real-gauntlet/src/robosim_gauntlet/episode.py",
+      "blob": "8b563b0442ca4f8d78c13f8c7b98436a99ccd753"
+    },
+    "skills/sim2real-gauntlet/src/robosim_gauntlet/grade.py": {
+      "upstream": "skills/sim2real-gauntlet/src/robosim_gauntlet/grade.py",
+      "blob": "68975bc0821085a70ae1360eea90af5b815bc8f3"
+    },
+    "skills/sim2real-gauntlet/src/robosim_gauntlet/perturb.py": {
+      "upstream": "skills/sim2real-gauntlet/src/robosim_gauntlet/perturb.py",
+      "blob": "e66350b77b8eb71e88f36a6252aebd9e9ee42ade"
+    },
+    "skills/sim2real-gauntlet/src/robosim_gauntlet/preflight.py": {
+      "upstream": "skills/sim2real-gauntlet/src/robosim_gauntlet/preflight.py",
+      "blob": "318cd7f43c49d58bf3a537e3dbeaa7a12cf85b20"
+    },
+    "skills/sim2real-gauntlet/src/robosim_gauntlet/proxy.py": {
+      "upstream": "skills/sim2real-gauntlet/src/robosim_gauntlet/proxy.py",
+      "blob": "509e77e2f29c530be8c6b9d731a0e0a0c5f18d05"
+    },
+    "skills/sim2real-gauntlet/src/robosim_gauntlet/scorecard.py": {
+      "upstream": "skills/sim2real-gauntlet/src/robosim_gauntlet/scorecard.py",
+      "blob": "f8398d40a8dbe08b9d6f709b21b6a5aea092f817"
+    },
+    "skills/sim2real-gauntlet/src/robosim_gauntlet/task.py": {
+      "upstream": "skills/sim2real-gauntlet/src/robosim_gauntlet/task.py",
+      "blob": "41b4cf28ca95b88a772b60bd71068a9c364a88fa"
+    },
+    "skills/sim2real-gauntlet/src/robosim_gauntlet/wrappers.py": {
+      "upstream": "skills/sim2real-gauntlet/src/robosim_gauntlet/wrappers.py",
+      "blob": "373913b4f2ab95a8ed20d217b93006c3639b556e"
+    },
+    "skills/sim2real-iteration/SKILL.md": {
+      "upstream": "skills/sim2real-iteration/SKILL.md",
+      "blob": "661948df37df92973a91a3494548643ac36c7599"
+    },
+    "skills/sim2real-iteration/references/critic_rubric.md": {
+      "upstream": "skills/sim2real-iteration/references/critic_rubric.md",
+      "blob": "f2d876738406e6d762ba7bbfc92fec1146b6e4c7"
+    },
+    "skills/so101-bringup/SKILL.md": {
+      "upstream": "skills/so101-bringup/SKILL.md",
+      "blob": "f4456175638087c10763aa4272a423a782b09e02"
+    },
+    "skills/so101-bringup/scripts/calibrate.py": {
+      "upstream": "skills/so101-bringup/scripts/calibrate.py",
+      "blob": "3306c9a868d45eff3173c4462b1128585d59e7d9"
+    },
+    "skills/so101-bringup/scripts/wave.py": {
+      "upstream": "skills/so101-bringup/scripts/wave.py",
+      "blob": "1c7ece720e2ae820dd4974b1acbb2a2e23cb4f33"
+    },
+    "skills/visual-servoing/SKILL.md": {
+      "upstream": "skills/visual-servoing/SKILL.md",
+      "blob": "a49cbcc5cb29e977674ce5cf7fa290e3aa54c683"
+    },
+    "skills/visual-servoing/scripts/ibvs.py": {
+      "upstream": "skills/visual-servoing/scripts/ibvs.py",
+      "blob": "a9c86fc90ecb1fcff5f3fd5dbbcb9aab5bb06fab"
+    },
+    "skills/workspace-calibration/SKILL.md": {
+      "upstream": "skills/workspace-calibration/SKILL.md",
+      "blob": "0f622911962429a0379ddfb5179f66cdb753db54"
+    },
+    "skills/workspace-calibration/scripts/calibration.py": {
+      "upstream": "skills/workspace-calibration/scripts/calibration.py",
+      "blob": "863a5166ea8a81f997539e6e37d77a3f1a8853db"
+    },
+    "upstream-plugin.json": {
+      "upstream": "plugin.json",
+      "blob": "792d33cd47ecd17497a03f73aef1bb290394f65e"
+    }
+  }
+}

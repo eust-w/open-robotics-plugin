@@ -16,7 +16,10 @@ This project redistributes and adapts work from:
 Changes made in this repository:
   - Contents of skills/, rules/ and sidecars/ are copied from
     robotics-antigravity-plugin unmodified, except the skills listed in
-    upstream-mujoco.json. Large top-level demo media were not copied.
+    upstream-mujoco.json; plugin.json is copied to upstream-plugin.json and
+    assets/logo.svg as is. tools/sync_robotics_plugin.py does the copying and
+    records each file's git blob hash in upstream-robotics.json. Large demo
+    media and upstream's README were not copied.
   - The skills listed in upstream-mujoco.json (skills/mujoco-accelerated,
     mujoco-deformables, mujoco-gui, mujoco-parity, mujoco-python,
     mujoco-rendering, mujoco-spec-editing, mujoco-studio) are copied from the

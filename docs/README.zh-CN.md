@@ -41,9 +41,10 @@ python3 tools/orp.py list                                            # 查看目
 python3 tools/orp.py install --target claude --scope user --dry-run  # 预演,不写入
 python3 tools/orp.py install --target claude --scope user            # 安装
 python3 tools/orp.py status                                          # 查看装在了哪里
+git pull && python3 tools/orp.py update                              # 更新所有已安装的副本
 ```
 
-把 `claude` 换成其他 target 即可。项目级安装请在该项目目录下运行,并去掉 `--scope user`。卸载用同样的参数加 `uninstall`。
+把 `claude` 换成其他 target 即可。项目级安装请在该项目目录下运行,并去掉 `--scope user`。`update` 会找到当前项目和用户目录下的所有安装，按当初的选项（技能子集、描述风格、范围）重装，旧版本留下的安装也能识别。CI 在 Linux、macOS、Windows 上运行安装器测试。卸载用同样的参数加 `uninstall`。
 
 ## 评测
 
