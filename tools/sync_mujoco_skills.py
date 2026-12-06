@@ -119,7 +119,11 @@ def rewrite(text: str, src_path: str, names: dict[str, str], sha: str) -> str:
 
 def digest(folder: Path) -> str:
     h = hashlib.sha256()
-    for f in sorted(p for p in folder.rglob("*") if p.is_file()):
+    files = [p for p in folder.rglob("*")
+             if p.is_file() and "__pycache__" not in p.parts and p.name != ".DS_Store"]
+    # Sort by the POSIX path string: Windows compares Path objects without case,
+    # which would put SKILL.md after scripts/ and change the hash.
+    for f in sorted(files, key=lambda p: p.relative_to(folder).as_posix()):
         h.update(f.relative_to(folder).as_posix().encode() + b"\0" + f.read_bytes())
     return h.hexdigest()
 

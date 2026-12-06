@@ -388,6 +388,20 @@ class T(unittest.TestCase):
             self.assertEqual(self.installed(d), {"motion-planning"})
 
     def test_upstream_copies_untouched(self):
+        # Python caches written by running or compiling a skill's scripts are not edits.
+        cache = REPO / "skills" / "mujoco-python" / "__pycache__" / "orp_test.pyc"
+        cache.parent.mkdir(exist_ok=True)
+        cache.write_bytes(b"x")
+        try:
+            self._check_upstream()
+        finally:
+            cache.unlink()
+            try:
+                cache.parent.rmdir()
+            except OSError:
+                pass
+
+    def _check_upstream(self):
         for script in ("sync_robotics_plugin.py", "sync_mujoco_skills.py"):
             r = subprocess.run([sys.executable, "-I", str(REPO / "tools" / script), "--check"],
                                capture_output=True, text=True)
