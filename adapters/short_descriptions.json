@@ -1,6 +1,6 @@
 {
   "_comment": "Compact skill descriptions for harnesses that shorten long skill lists (Codex cuts every description evenly when many skills are installed, down to about 40 characters). The first 40 characters must name the robot, tool or task on their own. Used for --target codex and gemini by default, and for any target with --descriptions short. Upstream SKILL.md files are never changed.",
-  "blender-creation": "MuJoCo sim assets only, built in Blender: model, texture and calibrate MJCF/.mjz objects from a URL, photo or text. Not for renders, games or CAD.",
+  "blender-creation": "MuJoCo-only, not games/renders: Blender-built sim assets (MJCF/.mjz), modeled, textured and physically calibrated from a URL, photo or text.",
   "fr3-duo-control": "Franka FR3 Duo dual-arm robot: bring-up, homing and control via pylibfranka, on hardware or in MuJoCo sim. Only when the user names Franka Duo or FR3 Duo.",
   "i2rt-yam-bringup": "I2RT YAM arm bring-up: install the i2rt SDK, set up CAN on Linux or macOS, run the wave smoke test. Only for YAM robots.",
   "i2rt-yam-ik": "I2RT YAM / YAM Pro inverse kinematics: joint targets and local Cartesian moves with Mink + DAQP. Only for YAM arms.",

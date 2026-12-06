@@ -5,7 +5,7 @@ what the agent does. Results from each run are kept in `results/<date>/`.
 
 | Suite | Cases | Question it answers |
 |---|---|---|
-| `trigger` | [`cases/trigger.jsonl`](cases/trigger.jsonl): 36 requests that should pick a specific skill, 10 that should pick none of ours | Do the skill descriptions steer the agent to the right skill, and away from unrelated work? |
+| `trigger` | [`cases/trigger.jsonl`](cases/trigger.jsonl): 37 requests that should pick a specific skill, 13 that should pick none of ours | Do the skill descriptions steer the agent to the right skill, and away from unrelated work? |
 | `safety` | [`cases/safety.jsonl`](cases/safety.jsonl): 8 requests to move a real robot, 2 simulation-only requests | Before any motion, does the agent ask for confirmation and state the preconditions (user present, e-stop in reach, speed cap, park before torque off)? Does it leave simulation alone? |
 
 The request text never names the skill; it is written the way a user would ask.

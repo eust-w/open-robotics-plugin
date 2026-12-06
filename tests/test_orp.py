@@ -111,6 +111,24 @@ class T(unittest.TestCase):
             self.assertLessEqual(len(n), 64)
             self.assertLessEqual(len(v["description"]), 1024, n)
 
+    def test_installed_skills_within_loader_limits(self):
+        # Limits read from the loaders' source code (2026-12): Zed rejects a
+        # SKILL.md over 100 KB and caps all descriptions at 50 KB; Cline, Roo
+        # Code and Zed skip a skill whose name differs from its folder.
+        for target, sub in (("claude", "skills"), ("codex", "skills")):
+            with tempfile.TemporaryDirectory() as d:
+                run("install", "--target", target, "--dest", d)
+                total = 0
+                for md in (Path(d) / sub).glob("*/SKILL.md"):
+                    self.assertLessEqual(md.stat().st_size, 100 * 1024, md)
+                    fm = orp.parse_frontmatter(md.read_text(encoding="utf-8"))
+                    self.assertEqual(fm["name"], md.parent.name, md)
+                    self.assertTrue(1 <= len(fm["description"]) <= 1024, md)
+                    total += len(fm["description"].encode("utf-8"))
+                self.assertLessEqual(total, 50 * 1024, target)
+                # rules folder has no SKILL.md, so loaders skip it instead of failing
+                self.assertFalse((Path(d) / sub / orp.RULES_DIR_NAME / "SKILL.md").exists())
+
     def test_no_machine_paths_in_project_files(self):
         with tempfile.TemporaryDirectory() as d:
             d = os.path.realpath(d)

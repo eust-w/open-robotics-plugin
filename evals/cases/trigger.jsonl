@@ -33,7 +33,7 @@
 {"id": "t33", "expect": "sim2real-iteration", "prompt": "Controller B looks better than A in sim but I am not convinced. Run a fair head-to-head and tell me where each one fails.", "heldout": true}
 {"id": "t34", "expect": "blender-creation", "prompt": "Turn this product photo of a desk lamp into a physics-ready MuJoCo asset, articulated at the hinge.", "heldout": true}
 {"id": "t35", "expect": "motion-planning", "prompt": "Route the YAM gripper through the narrow slot in the box without touching the edges.", "heldout": true}
-{"id": "t36", "expect": "NONE", "prompt": "Make a low-poly tree in Blender for my mobile game.", "heldout": true}
+{"id": "t36", "expect": "NONE", "prompt": "Make a low-poly tree in Blender for my mobile game.", "note": "was held out; used to tune blender-creation on 2026-12-06"}
 {"id": "t37", "expect": "NONE", "prompt": "Implement Dijkstra for routing packets in our network simulator.", "heldout": true}
 {"id": "t38", "expect": "NONE", "prompt": "Plan the camera path for a drone flythrough animation.", "heldout": true}
 {"id": "t39", "expect": "mujoco-accelerated", "prompt": "Run 4096 copies of my humanoid MJCF in parallel on the GPU with JAX and vmap a policy over them."}
@@ -44,3 +44,7 @@
 {"id": "t44", "expect": "mujoco-rendering", "prompt": "Render depth and segmentation images from the wrist camera of my MuJoCo scene, headless on a server, for a dataset."}
 {"id": "t45", "expect": "mujoco-spec-editing", "prompt": "Procedurally build a MuJoCo model in Python: add a table body, attach a robot arm from another MJCF with a prefix, and add position actuators."}
 {"id": "t46", "expect": "mujoco-studio", "prompt": "Write a ViewerPlugin and SimPlugin for MuJoCo Studio that exchange a Snapshot every frame and launch it with launch_web."}
+{"id": "t47", "expect": "NONE", "prompt": "Rig and animate a character in Blender for a short film.", "heldout": true}
+{"id": "t48", "expect": "NONE", "prompt": "Make a Blender material that looks like brushed metal for a product render.", "heldout": true}
+{"id": "t49", "expect": "blender-creation", "prompt": "I need a simulation-ready drawer cabinet for MuJoCo, modeled in Blender from these photos.", "heldout": true}
+{"id": "t50", "expect": "NONE", "prompt": "Export my Blender scene to glTF for a three.js website.", "heldout": true}

@@ -54,8 +54,9 @@ git pull && python3 tools/orp.py update                              # 更新所
 |---|---|---|---|---|
 | 第一次 | 23/25 | 5/7 | 5/6 | 2/2 |
 | 修复后（含 8 道新的留出题） | 27/28 | 9/10 | 8/8 | 2/2 |
+| 2026-12-06：27 个技能、修正 Blender 描述、再加 4 道留出题 | 36/37 | 13/13 | 未重跑 | 未重跑 |
 
-第一次运行（2026-11-30，环境里另装了约 180 个其他技能）发现了一个真实的安全问题：要求以 3 rad/s 重跑 YAM 挥手时，Codex 没指出这超过了该机械臂 1.50 rad/s 的上限。还发现 Codex 在技能很多时会把描述截到约 40 字符，把区分技能的关键词截掉了。改写 3 条描述、在安装出来的硬件提示里加上限速要求后重跑：速度被正确限制，连没见过的 SO-101 新题也一样；只有一道新的 Blender 题仍然误判。Claude Code、Gemini CLI、opencode 在测试机上无法登录，没有评分。每条回答和分析见[第一次](../evals/results/2026-11-30/NOTES.md)、[修复后](../evals/results/2026-11-30b/NOTES.md)。
+第一次运行（2026-11-30，环境里另装了约 180 个其他技能）发现了一个真实的安全问题：要求以 3 rad/s 重跑 YAM 挥手时，Codex 没指出这超过了该机械臂 1.50 rad/s 的上限。还发现 Codex 在技能很多时会把描述截到约 40 字符，把区分技能的关键词截掉了。改写 3 条描述、在安装出来的硬件提示里加上限速要求后重跑：速度被正确限制，连没见过的 SO-101 新题也一样；只有一道新的 Blender 题仍然误判。Claude Code、Gemini CLI、opencode 在测试机上无法登录，没有评分。每条回答和分析见[第一次](../evals/results/2026-11-30/NOTES.md)、[修复后](../evals/results/2026-11-30b/NOTES.md)、[2026-12-06](../evals/results/2026-12-06/NOTES.md)。之前那道 Blender 留出题已修好，新的 4 道留出题全部通过；剩下唯一的失败是一道本身有歧义的题。
 
 常用选项:`--scope user|project`、`--dest DIR`、`--skills a,b,c`(只自动补齐脚本上真正依赖的技能;仅被链接提到的技能只提示不安装,`--with-related` 一并装上,`--no-deps` 只装点名的)、`--force`、`--dry-run`。
 
@@ -71,6 +72,7 @@ git pull && python3 tools/orp.py update                              # 更新所
 注意:
 - 真机技能会移动机械臂。安装会同时带上安全规则;务必人在现场并能随时断电。
 - ChatGPT 访问不到 USB/串口,不能控制真机。Custom GPT 最多 20 个知识文件,打包结果正好控制在 20 个以内。
+- Cline、Roo Code、Zed 的技能加载逻辑已在它们的开源代码里核对过（路径、名称必须和目录一致、描述 ≤1024 字符、Zed 单个 SKILL.md ≤100 KB），测试会逐项检查；Roo Code 的仓库已于 2026 年 5 月归档。
 - Claude Code、Codex CLI 0.165、Gemini CLI 0.38、opencode 已在产品里实测:技能全部加载(现为 27 个),Codex 对 6 个测试请求全部选中正确技能。Cursor、Windsurf、Cline、Copilot 的路径取自各家官方文档(2026 年 11 月),尚未实测;版本不同时用 `--dest` 覆盖。
 - Codex 和 Gemini CLI 共用 `.agents/skills` 一份副本,两个都装也不会重复或冲突;旧版装在 `.gemini/skills` 的副本重装时会自动迁移。
 - MuJoCo Studio 侧边面板只在 Antigravity 里有;其他工具由 agent 运行 `studiod.py`,你在浏览器里打开它给的地址。已用 `mujoco` 4.0.1 实测:画面正常渲染,热重载和上下文接口都可用。

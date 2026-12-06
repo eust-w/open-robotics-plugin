@@ -25,8 +25,9 @@ index into `AGENTS.md`.
 With `--dest DIR`, `DIR` takes the place of the dot-folder: skills go to
 `DIR/skills` and the instruction or rule file goes inside `DIR`.
 
-Other tools, per their docs: **Roo Code**, **opencode** and **Zed** read
-`.agents/skills` (and `~/.agents/skills`), so `--target codex` covers them.
+Other tools: **Roo Code**, **opencode** and **Zed** read `.agents/skills` (and
+`~/.agents/skills`), so `--target codex` covers them. Roo Code's repository
+was archived in May 2026; it still works but receives no updates.
 Gemini CLI, Cursor and Copilot read `.agents/skills` as well, so one
 `--target codex` project install serves several tools at once.
 
@@ -171,8 +172,20 @@ bowl, SO-101 calibration, wrist-camera alignment, perturbation stress test).
 It answered correctly 6/6 with the compact descriptions and 6/6 with
 upstream's.
 
-Not verified here: any real robot, and Cursor, Windsurf, Cline and Copilot,
-which were not available on the test machine. Install paths were taken from vendor documentation in
+Checked in source code on 2026-12-06, for the open-source loaders that were
+not available as products on the test machine:
+
+| Tool | Source | What it does |
+|---|---|---|
+| Cline | `apps/vscode/src/core/storage/skill-directories.ts`, `.../user-instructions/skills.ts` | scans `.clinerules/skills`, `.cline/skills`, `.claude/skills`, `.agents/skills` in the project and `~/.cline/skills`, `~/.agents/skills`; a global skill wins over a project one with the same name; folders without `SKILL.md` are skipped; a `name` that differs from the folder is rejected |
+| Roo Code | `src/services/skills/SkillsManager.ts` | reads `.roo/skills` and `.agents/skills` (project and home); rejects a `name` that differs from the folder, an invalid name, or a description outside 1-1024 characters |
+| Zed | `crates/agent_skills/agent_skills.rs` | reads `.agents/skills` (project and home); name at most 64 characters; description at most 1024; each `SKILL.md` at most 100 KB; all descriptions together at most 50 KB |
+
+`tests/test_orp.py` checks every installed skill against these limits. Our
+`_orp_rules` folder has no `SKILL.md`, so all three skip it.
+
+Not verified here: any real robot, and Cursor, Windsurf and Copilot, whose
+loaders are closed source and which were not available on the test machine. Install paths were taken from vendor documentation in
 November 2026:
 
 - Codex: <https://learn.chatgpt.com/docs/build-skills>
